@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AstroMage // Cosmic Grimoire</title>
+    <!-- Fontes Modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Monaco Editor Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.48.0/min/vs/loader.min.js"></script>
+    
+    <!-- Pyodide Loader -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js"></script>
+  </head>
+  <body class="cyber-theme">
+    <div id="app" class="game-container">
+      <!-- Top Header / Control Room -->
+      <header class="game-header">
+        <div class="header-logo">
+          <div class="logo-icon"></div>
+          <h1>ASTROMAGE<span class="logo-sub">// Cosmic Grimoire</span></h1>
+        </div>
+        <div class="system-status">
+          <div class="status-indicator">
+            <span class="pulse-dot active"></span>
+            <span class="status-label">CORRUPÇÃO DO VAZIO: NÍVEL 4</span>
+          </div>
+          <div class="status-bar-container">
+            <div class="status-bar-fill" style="width: 82%"></div>
+          </div>
+          <span class="status-percentage">82% EXTINTO</span>
+        </div>
+        <div class="header-controls">
+          <button id="btn-audio-toggle" class="ctrl-btn" title="Alternar Áudio Místico">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-volume-2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </button>
+          <div class="level-selector-wrapper">
+            <label for="level-select">RUNA CÓSMICA:</label>
+            <select id="level-select" class="cyber-select">
+              <option value="0">01 // O Caminho das Estrelas</option>
+              <option value="1">02 // Barreiras de Antimatéria</option>
+              <option value="2">03 // Descriptografia de Runa</option>
+              <option value="3">04 // Harmonização de Cristais</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Game Board -->
+      <main class="game-layout">
+        <!-- Col 1: Operations briefing & documentation -->
+        <section class="panel operations-panel glass-card">
+          <div class="panel-header">
+            <span class="panel-icon">✦</span>
+            <h2>GRIMÓRIO DE OPERAÇÕES</h2>
+          </div>
+          <div class="panel-content scrollable">
+            <div class="level-briefing">
+              <div class="badge-row">
+                <span class="cyber-badge neon-green-badge" id="level-difficulty">FÁCIL</span>
+                <span class="cyber-badge info-badge" id="level-id">RITUAL 01</span>
+              </div>
+              <h3 id="level-title">O Caminho das Estrelas</h3>
+              <p id="level-description" class="narrative-text">
+                Uma fenda cósmica se abriu na nebulosa. O Mago Espacial precisa flutuar pelas plataformas flutuantes e alcançar o Portal Dimensional (símbolo vermelho ⎋) antes que seu mana se esgote. Conjure feitiços de movimentação espacial em Python para direcioná-lo.
+              </p>
+            </div>
+            
+            <div class="level-objectives">
+              <h4>DIRETRIZES DO RITUAL</h4>
+              <ul id="level-objectives-list" class="checklist">
+                <!-- Injetado dinamicamente -->
+              </ul>
+            </div>
+
+            <div class="level-documentation">
+              <h4>CONJURAÇÕES DISPONÍVEIS</h4>
+              <div id="level-docs-content" class="docs-list">
+                <!-- Injetado dinamicamente -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Col 2: Interactive cosmic visualizer -->
+        <section class="panel visualizer-panel glass-card">
+          <div class="panel-header">
+            <span class="panel-icon">✺</span>
+            <h2>VISUALIZADOR DO COSMOS</h2>
+            <div class="visualizer-status" id="visualizer-stats">
+              <span class="stat"><span class="label">MANÁ:</span> <span class="val neon-green" id="drone-battery">100%</span></span>
+              <span class="stat"><span class="label">BARREIRA:</span> <span class="val neon-blue" id="firewall-status">INATIVA</span></span>
+            </div>
+          </div>
+          <div class="panel-content visualizer-content" id="game-view-container">
+            <!-- Renderização do Grid ou da Interface Interativa -->
+            <div id="game-board-canvas" class="grid-board"></div>
+            <!-- Overlay de Sucesso/Falha -->
+            <div id="status-overlay" class="overlay hidden">
+              <div class="overlay-card">
+                <div class="overlay-icon" id="overlay-icon">✨</div>
+                <h3 id="overlay-title">RITUAL CONCLUÍDO</h3>
+                <p id="overlay-message">O portal se abriu! Conectando ao próximo setor da constelação...</p>
+                <button id="btn-overlay-action" class="cyber-btn primary">PRÓXIMO RITUAL</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Col 3: Python Editor and Console output -->
+        <section class="panel editor-panel glass-card">
+          <div class="panel-header">
+            <span class="panel-icon">✵</span>
+            <h2>CÍRCULO DE CONJUNÇÃO</h2>
+            <div class="pyodide-status-wrapper">
+              <span id="pyodide-status" class="py-status loading">CANALIZANDO PYTHON...</span>
+            </div>
+          </div>
+          <div class="panel-content editor-layout">
+            <div class="editor-container-wrapper">
+              <div id="editor-shortcuts" class="editor-shortcuts"></div>
+              <div id="code-editor" class="monaco-container"></div>
+            </div>
+            
+            <div class="editor-actions">
+              <button id="btn-reset" class="cyber-btn danger-btn">
+                <span>MEDITAR</span>
+              </button>
+              <button id="btn-hint" class="cyber-btn primary">
+                <span>DICAS</span>
+              </button>
+              <button id="btn-solve" class="cyber-btn primary">
+                <span>RESOLVER</span>
+              </button>
+              <button id="btn-run" class="cyber-btn success-btn" disabled>
+                <span>CONJURAR FEITIÇO</span>
+              </button>
+            </div>
+
+            <div class="console-wrapper">
+              <div class="console-header">
+                <span>CANALIZAÇÃO DO TERMINAL</span>
+                <button id="btn-clear-console" class="terminal-clear-btn">Limpar</button>
+              </div>
+              <div id="console-output" class="console-body scrollable">
+                <div class="console-line system-line">[MAGIA] Grimório inicializado. Aguardando canalização do Python...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="game-footer">
+        <div class="footer-left">
+          <span>COSMOS: Pyodide v0.26.1 (WASM)</span>
+          <span class="separator">|</span>
+          <span>RESONÂNCIA: Ativa (LOCAL)</span>
+        </div>
+        <div class="footer-right">
+          <span>ASTROMAGE // 2026</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Script de inicialização principal -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
